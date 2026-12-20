@@ -1,7 +1,7 @@
-from tokenize import group
-
+import agm
 import arcade
 import alpina
+from player import Player
 
 SPEED = 4
 SCREEN_WIDTH = 960
@@ -11,35 +11,61 @@ SCREEN_TITLE = "Leonardo Game"
 
 class GridGame(arcade.Window):
     def __init__(self, width, height, title):
-        super().__init__(width, height, title)
+        super().__init__(width, height, title, resizable=True, fixed_rate=1 / 20)
         self.cell_size = 32
         self.rows = 100
         self.cols = 100
 
+    # всё будет переписано надеюсь
     def setup(self):
+        # системные переменные
+        self.agm = agm.AsciiGraphicManager()
+        self.keys = set()
+        self.alp = alpina.Alpina(self.agm, self.cols, self.rows)
+
+        # камера
+        self.camera = arcade.Camera2D()
+
+        # временное созхд карты
         self.grid = [["#"] * self.cols for _ in range(self.rows)]
         self.walls_grid = [["0"] * self.cols for _ in range(self.rows)]
         self.walls_grid[0] = ["F"] * self.cols
-        self.alp = alpina.Alpina(self.cols, self.rows)
-        self.alp.add_layer("ground", self.grid, (0, 0, 0), {"#": ((0, 100, 0), (0, 0, 0))})
+        self.alp.add_layer("ground", self.grid, (0, 0, 0), {"#": ((0, 20, 0), (0, 0, 0))})
         self.alp.add_layer("walls", self.walls_grid, (0, 0, 0), {"F": ((100, 0, 0), (10, 0, 0))})
         self.ground = self.alp.get_lists()["ground"]
         self.walls = self.alp.get_lists()["walls"]
-        print(len(self.ground))
+
+        # инициализация игрока
+        self.players = arcade.SpriteList()
+        self.player = Player(arcade.Texture(self.agm.draw_char("@", (200, 0, 100), (0, 0, 0, 0))), 200, 200)
+        self.players.append(self.player)
 
     def on_draw(self):
+        # используем камеру и рисовать мир
+        self.camera.use()
+        # временно
         self.clear()
         self.ground.draw()
         self.walls.draw()
 
+        self.players.draw()
+
+    def on_resize(self, width: float, height: float):
+        super().on_resize(width, height)
+        self.camera.match_window()
+
     def on_update(self, delta_time: float):
-        ...
+        self.player.update(delta_time, self.keys)
+        self.camera.position = self.player.position
+
+    def on_fixed_update(self, delta_time: float):
+        pass
 
     def on_key_press(self, key, modifiers):
-        ...
+        self.keys.add(key)
 
     def on_key_release(self, key, modifiers):
-        ...
+        self.keys.discard(key)
 
 
 def setup_game(width=960, height=640, title="Leonardo Game"):

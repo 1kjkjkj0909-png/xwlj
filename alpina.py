@@ -7,8 +7,8 @@ import agm
 
 # Аналог TileMap, всё что делает это загружает и собирает карту из матриц(сами матрицы будет делать другая подпрограмма)
 class Alpina:
-    def __init__(self, map_rows, map_columns):
-        self.agm = agm.AsciiGraphicManager()
+    def __init__(self, graphic_manger, map_rows, map_columns):
+        self.agm = graphic_manger
         self.char_size = self.agm.get_size()
         self.map_rows = map_rows
         self.map_cols = map_columns

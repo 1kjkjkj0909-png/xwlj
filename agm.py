@@ -9,16 +9,18 @@ class AsciiGraphicManager:
         self.size = size
         self.w, self.h = size, size
         self.font = ImageFont.truetype("fonts/PxPlus_IBM_BIOS.ttf", size=size)
+        self.generated = 0
 
     @lru_cache
     def draw_char(self, sym, color, bg_color):
         img = Image.new("RGBA", (self.w, self.h), color=bg_color)
         draw = ImageDraw.Draw(img)
-
         draw.text((self.w / 2, self.h / 2), sym, fill=color, font=self.font, anchor="mm")
-        print(f"creating {sym}...")
+        self.generated += 1
         return img
 
     def get_size(self):
         return self.size
 
+    def get_generated(self):
+        return self.generated
