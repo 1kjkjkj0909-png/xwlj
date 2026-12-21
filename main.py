@@ -13,8 +13,25 @@ class GridGame(arcade.Window):
     def __init__(self, width, height, title):
         super().__init__(width, height, title, resizable=True, fixed_rate=1 / 20)
         self.cell_size = 32
-        self.rows = 100
-        self.cols = 100
+        self.rows = 10
+        self.cols = 10
+
+    def test_map(self):
+        # временное созхд карты
+        self.grid = [["#"] * self.cols for _ in range(self.rows)]
+        self.walls_grid = [["0"] * self.cols for _ in range(self.rows)]
+        self.walls_grid[0] = ["F"] * self.cols
+        self.walls_grid[-1] = ["F"] * self.cols
+        self.alp.add_layer("ground")
+        self.alp.add_layer("walls")
+        self.alp.import_layer_from_matrix("ground", self.grid, {"#": ((0, 20, 0), (0, 0, 0))})
+        self.alp.import_layer_from_matrix("walls", self.walls_grid, {"F": ((100, 0, 0), (10, 0, 0))})
+        self.alp.collide_init()
+        self.ground = self.alp.get_lists()["ground"]
+
+        self.walls = self.alp.get_lists()["walls"]
+        self.collide = self.alp.get_lists()["collide"]
+        self.alp.collide_layer("walls")
 
     # всё будет переписано надеюсь
     def setup(self):
@@ -26,26 +43,14 @@ class GridGame(arcade.Window):
         # камера
         self.camera = arcade.Camera2D()
 
-        # временное созхд карты
-        self.grid = [["#"] * self.cols for _ in range(self.rows)]
-        self.walls_grid = [["0"] * self.cols for _ in range(self.rows)]
-        self.walls_grid[0] = ["F"] * self.cols
-        self.alp.add_layer("ground")
-        self.alp.add_layer("walls")
-        self.alp.import_layer_from_matrix("ground", self.grid, {"#": ((0, 20, 0), (0, 0, 0))})
-        self.alp.import_layer_from_matrix("walls", self.walls_grid, {"F": ((100, 0, 0), (10, 0, 0))})
-        self.alp.collide_init()
-        self.ground = self.alp.get_lists()["ground"]
-
-        self.walls = self.alp.get_lists()["walls"]
-        self.alp.remove_tile((0, 0), "walls")
-        self.collide = self.alp.get_lists()["collide"]
-        self.alp.collide_layer("walls")
-
+        self.test_map()
         # инициализация игрока
         self.players = arcade.SpriteList()
         self.player = Player(arcade.Texture(self.agm.draw_char("@", (200, 0, 100), (0, 0, 0, 0))), 200, 200)
         self.players.append(self.player)
+
+        # физ дивжок
+        self.phys = arcade.PhysicsEngineSimple(self.player, self.collide)
 
     def on_draw(self):
         # используем камеру и рисовать мир
@@ -54,7 +59,6 @@ class GridGame(arcade.Window):
         self.clear()
         self.ground.draw()
         self.walls.draw()
-        self.collide.draw()
 
         self.players.draw()
 
@@ -64,6 +68,7 @@ class GridGame(arcade.Window):
 
     def on_update(self, delta_time: float):
         self.player.update(delta_time, self.keys)
+        self.phys.update()
         self.camera.position = self.player.position
 
     def on_fixed_update(self, delta_time: float):
