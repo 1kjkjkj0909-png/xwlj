@@ -1,3 +1,5 @@
+import math
+
 import arcade
 
 
@@ -5,24 +7,29 @@ class Player(arcade.Sprite):
     def __init__(self, texture, x, y):
         super().__init__()
         self.texture = texture
-        self.position = arcade.Vec2(x, y)
+        self.position = x, y
         self.speed = 300
-        self.velocity = arcade.Vec2(0, 0)
         self.hit_box_algorithm = arcade.hitbox.algo_bounding_box
 
     def update(self, delta_time, keys):
-        move = {"up": arcade.Vec2(0, 1), "down": arcade.Vec2(0, -1),
-                "right": arcade.Vec2(1, 0), "left": arcade.Vec2(-1, 0)}
-        vel = self.velocity
+        move = {"up": 1, "down": -1,
+                "right": 1, "left": -1}
+        delta_x = 0
+        delta_y = 0
         if arcade.key.W in keys:
-            vel += move["up"]
+            delta_y += move["up"]
         if arcade.key.S in keys:
-            vel += move["down"]
+            delta_y += move["down"]
         if arcade.key.D in keys:
-            vel += move["right"]
+            delta_x += move["right"]
         if arcade.key.A in keys:
-            vel += move["left"]
+            delta_x += move["left"]
 
-        vel = vel.normalize() * self.speed * delta_time
-        if vel:
-            self.position = (self.position + vel)
+        lenght = math.hypot()
+
+        if lenght > 0:
+            delta_x = delta_x / lenght
+            delta_y = delta_y / lenght
+        delta_x *= self.speed * delta_time
+        delta_y *= self.speed * delta_time
+        self.change_x, self.change_y = delta_x, delta_y

@@ -45,6 +45,7 @@ class GridGame(arcade.Window):
 
         # камера
         self.camera = arcade.Camera2D()
+        self.camera.zoom = 1.5
 
         self.test_map()
         # инициализация игрока
