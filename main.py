@@ -86,7 +86,7 @@ class GridGame(arcade.Window):
         self.keys.discard(key)
 
 
-def setup_game(width=960, height=640, title="Leonardo Game"):
+def setup_game(width=960, height=640, title="xwlj"):
     game = GridGame(width, height, title)
     game.setup()
     return game
