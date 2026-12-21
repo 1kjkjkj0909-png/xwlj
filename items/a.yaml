@@ -1,0 +1,12 @@
+items:
+  - id: "grow"
+    name: "росток"
+    max_stack: 64
+    tags: ["weapon"]
+
+  - id: "zombie_item"
+    name: "рука зомби"
+    max_stack: 64
+    tags: ["melee", "weapon"]
+
+

@@ -6,7 +6,7 @@ from player import Player
 SPEED = 4
 SCREEN_WIDTH = 960
 SCREEN_HEIGHT = 640
-SCREEN_TITLE = "Leonardo Game"
+SCREEN_TITLE = "xwlj"
 
 
 class GridGame(arcade.Window):

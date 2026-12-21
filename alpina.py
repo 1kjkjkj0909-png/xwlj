@@ -2,7 +2,6 @@ from collections import defaultdict
 from functools import lru_cache
 
 from arcade import SpriteList, Sprite, Texture
-import agm
 
 
 # Аналог TileMap, всё что делает это загружает и собирает карту из матриц(сами матрицы будет делать другая подпрограмма)
@@ -34,7 +33,6 @@ class Alpina:
                 char = matrix[i][j]
                 if char != "0":
                     color = (255, 255, 255)
-                    bg_color = bg_color
                     if palette:
                         color = palette[char][0]
                         bg_color = bg_color if not palette[char][1] else palette[char][1]
