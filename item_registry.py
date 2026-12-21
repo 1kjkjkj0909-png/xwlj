@@ -24,10 +24,11 @@ class Item_registry:
                 with open(jpath, "r", encoding="utf-8") as items_raw:
                     loaded_data = yaml.safe_load(items_raw)
                     items_list = [Item_config(**i) for i in loaded_data["items"]]
+
                     for item in items_list:
                         if item.id not in self.items:
                             self.items[item.id] = item
-        print(self.items)
+                            print("loaded", item.id, "ok")
 
     def get_item(self, id):
         if id not in self.items:
@@ -36,8 +37,3 @@ class Item_registry:
 
     def find_by_tag(self, tag):
         return [item for item in self.items.values() if tag in item.tags]
-
-
-a = Item_registry("./items")
-a.load_itemslib()
-print(a.find_by_tag("weapon"))
