@@ -36,7 +36,7 @@ class GridGame(arcade.Window):
 
         self.walls = self.alp.get_lists()["walls"]
         self.collide = self.alp.get_lists()["collide"]
-        self.alp.collide_layer("walls")
+        self.alp.collide_rebuild("walls")
 
     # всё будет переписано надеюсь
     def setup(self):
@@ -88,14 +88,14 @@ class GridGame(arcade.Window):
         self.keys.discard(key)
 
     def on_mouse_press(self, x: int, y: int, button: int, modifiers: int) -> EVENT_HANDLE_STATE:
-        pass
         # перевод коорд
-        # x, y = self.camera.unproject((x, y)).x, self.camera.unproject((x, y)).y
-        # px = round((x - self.alp.map_x) / self.alp.char_size)
-        # py = round((y - self.alp.map_y) / self.alp.char_size)
+        x, y = self.camera.unproject((x, y)).x, self.camera.unproject((x, y)).y
+        px = round((x - self.alp.map_x) / self.alp.char_size)
+        py = round((y - self.alp.map_y) / self.alp.char_size)
 
-        # print(px, py)
-        # self.alp.remove_tile((px, py), "walls")
+        print(px, py)
+        self.alp.remove_tile((px, py), "walls")
+        self.alp.collide_rebuild("walls")
 
 
 def setup_game(width=960, height=640, title="xwlj"):

@@ -50,11 +50,17 @@ class Alpina:
     def collide_init(self):
         self.add_layer("collide")
 
-    # добавляет коллайд лееру
-    def collide_layer(self, name):
+    # пересобирает коллайд что бы соответсвовать с нужным леером
+    def collide_rebuild(self, name):
         for x, y in self.grids[name]:
             if (x, y) not in self.grids["collide"]:
                 self.spawn_tile((x, y), "collide", ("#", (255, 255, 255), (0, 0, 0)))
+        del_q = []
+        for x, y in self.grids["collide"]:
+            if (x, y) not in self.grids[name]:
+                del_q.append((x, y))
+        for x, y in del_q:
+            self.remove_tile((x, y), "collide")
 
     def spawn_tile(self, xy, layer, tile_settings):
         x, y = xy

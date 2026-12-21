@@ -40,3 +40,5 @@ class Inventory:
 
     def clear(self):
         self.slots = [None] * self.max_slots
+
+
