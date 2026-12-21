@@ -30,10 +30,17 @@ class GridGame(arcade.Window):
         self.grid = [["#"] * self.cols for _ in range(self.rows)]
         self.walls_grid = [["0"] * self.cols for _ in range(self.rows)]
         self.walls_grid[0] = ["F"] * self.cols
-        self.alp.add_layer("ground", self.grid, (0, 0, 0), {"#": ((0, 20, 0), (0, 0, 0))})
-        self.alp.add_layer("walls", self.walls_grid, (0, 0, 0), {"F": ((100, 0, 0), (10, 0, 0))})
+        self.alp.add_layer("ground")
+        self.alp.add_layer("walls")
+        self.alp.import_layer_from_matrix("ground", self.grid, {"#": ((0, 20, 0), (0, 0, 0))})
+        self.alp.import_layer_from_matrix("walls", self.walls_grid, {"F": ((100, 0, 0), (10, 0, 0))})
+        self.alp.collide_init()
         self.ground = self.alp.get_lists()["ground"]
+
         self.walls = self.alp.get_lists()["walls"]
+        self.alp.remove_tile((0, 0), "walls")
+        self.collide = self.alp.get_lists()["collide"]
+        self.alp.collide_layer("walls")
 
         # инициализация игрока
         self.players = arcade.SpriteList()
@@ -47,6 +54,7 @@ class GridGame(arcade.Window):
         self.clear()
         self.ground.draw()
         self.walls.draw()
+        self.collide.draw()
 
         self.players.draw()
 

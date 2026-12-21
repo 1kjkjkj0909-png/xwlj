@@ -14,17 +14,17 @@ class Alpina:
         self.map_x = self.char_size
         self.map_y = self.char_size
         self.sprite_lists = defaultdict(SpriteList)
+        self.grids = {}
 
     @lru_cache
     def create_texture(self, char, color, bg_color):
         return Texture(self.agm.draw_char(char, color, bg_color))
 
-    @lru_cache
     def create_tile(self, texture, x, y):
         return Sprite(texture, center_x=x, center_y=y)
 
     # palette это dict вида: {"@": ((8, 8, 8), (255, 255, 255))} второе фон первое цвет чара, политра поставляется извне
-    def add_layer(self, name, matrix, bg_color=(0, 0, 0), palette=None):
+    def import_layer_from_matrix(self, name, matrix, palette):
         sprite_list = SpriteList()
         x = self.map_x
         y = self.map_y
@@ -32,17 +32,43 @@ class Alpina:
             for j in range(self.map_cols):
                 char = matrix[i][j]
                 if char != "0":
-                    color = (255, 255, 255)
-                    if palette:
-                        color = palette[char][0]
-                        bg_color = bg_color if not palette[char][1] else palette[char][1]
-                    sprite_list.append(
-                        self.create_tile(self.create_texture(char, color, bg_color), x, y))
+                    color = palette[char][0]
+                    bg_color = palette[char][1]
+                    tile = self.create_tile(self.create_texture(char, color, bg_color), x, y)
+                    sprite_list.append(tile)
+                    self.grids[name][(j, i)] = tile
                 x += self.char_size
             x = self.map_x
             y += self.char_size
 
         self.sprite_lists[name] = sprite_list
+
+    def add_layer(self, name):
+        self.sprite_lists[name] = SpriteList()
+        self.grids[name] = {}
+
+    def collide_init(self):
+        self.add_layer("collide")
+
+    def collide_layer(self, name):
+        for x, y in self.grids[name]:
+            if (x, y) not in self.grids["collide"]:
+                self.spawn_tile((x, y), "collide", ("#", (255, 255, 255), (0, 0, 0)))
+
+    def spawn_tile(self, xy, layer, tile_settings):
+        x, y = xy
+        px = self.map_x + x * self.char_size
+        py = self.map_y + y * self.char_size
+        char, color, bg_color = tile_settings
+        if (x, y) not in self.grids[layer]:
+            tile = self.create_tile(self.create_texture(char, color, bg_color), px, py)
+            self.sprite_lists[layer].append(tile)
+            self.grids[layer][(x, y)] = tile
+
+    def remove_tile(self, xy, layer):
+        tile: Sprite = self.grids[layer][xy]
+        tile.remove_from_sprite_lists()
+        del self.grids[layer][xy]
 
     def get_lists(self):
         return self.sprite_lists
