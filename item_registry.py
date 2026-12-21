@@ -2,20 +2,24 @@ from os.path import isdir, isfile
 import yaml
 from dataclasses import dataclass, field
 import os
+import agm
 
 
 @dataclass
 class Item_config:
     id: str
     name: str
+    texture: str
+    color: list = field(default_factory=list)
     max_stack: int = 1
-    tags: tuple[str] = field(default_factory=tuple)
+    tags: list[str] = field(default_factory=list)
 
 
 class Item_registry:
     def __init__(self, items_lib):
         self.items_lib = items_lib
         self.items = {}
+        self.agm = agm.AsciiGraphicManager()
 
     def load_itemslib(self):
         for file in os.listdir(self.items_lib):
@@ -24,7 +28,6 @@ class Item_registry:
                 with open(jpath, "r", encoding="utf-8") as items_raw:
                     loaded_data = yaml.safe_load(items_raw)
                     items_list = [Item_config(**i) for i in loaded_data["items"]]
-
                     for item in items_list:
                         if item.id not in self.items:
                             self.items[item.id] = item
