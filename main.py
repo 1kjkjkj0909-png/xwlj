@@ -20,12 +20,15 @@ class GridGame(arcade.Window):
         # временное созхд карты
         self.grid = [["#"] * self.cols for _ in range(self.rows)]
         self.walls_grid = [["0"] * self.cols for _ in range(self.rows)]
-        self.walls_grid[0] = ["F"] * self.cols
+
         self.walls_grid[-1] = ["F"] * self.cols
         self.alp.add_layer("ground")
         self.alp.add_layer("walls")
         self.alp.import_layer_from_matrix("ground", self.grid, {"#": ((0, 20, 0), (0, 0, 0))})
         self.alp.import_layer_from_matrix("walls", self.walls_grid, {"F": ((100, 0, 0), (10, 0, 0))})
+        self.alp.draw_line((0, 0, 0, 9), "walls", ("$", (255, 100, 100), (0, 0, 0)))
+        self.alp.draw_line((9, 0, 9, 9), "walls", ("$", (255, 100, 100), (0, 0, 0)))
+        self.alp.draw_line((0, 0, 9, 0), "walls", ("$", (255, 100, 100), (0, 0, 0)))
         self.alp.collide_init()
         self.ground = self.alp.get_lists()["ground"]
 
@@ -69,6 +72,7 @@ class GridGame(arcade.Window):
     def on_update(self, delta_time: float):
         self.player.update(delta_time, self.keys)
         self.phys.update()
+
         self.camera.position = self.player.position
 
     def on_fixed_update(self, delta_time: float):

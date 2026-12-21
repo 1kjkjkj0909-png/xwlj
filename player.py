@@ -8,6 +8,7 @@ class Player(arcade.Sprite):
         self.position = arcade.Vec2(x, y)
         self.speed = 300
         self.velocity = arcade.Vec2(0, 0)
+        self.hit_box_algorithm = arcade.hitbox.algo_bounding_box
 
     def update(self, delta_time, keys):
         move = {"up": arcade.Vec2(0, 1), "down": arcade.Vec2(0, -1),

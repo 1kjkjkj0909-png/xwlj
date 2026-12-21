@@ -70,5 +70,11 @@ class Alpina:
         tile.remove_from_sprite_lists()
         del self.grids[layer][xy]
 
+    def draw_line(self, pos, layer, tile_settings):
+        x1, y1, x2, y2 = pos
+        for y in range(y1, y2 + 1):
+            for x in range(x1, x2 + 1):
+                self.spawn_tile((x, y), layer, tile_settings)
+
     def get_lists(self):
         return self.sprite_lists
