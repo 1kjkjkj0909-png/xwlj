@@ -4,15 +4,15 @@ from functools import lru_cache
 from arcade import SpriteList, Sprite, Texture
 
 
-# Аналог TileMap, всё что делает это загружает и собирает карту из матриц(сами матрицы будет делать другая подпрограмма)
+# Аналог TileMap, всё что делает это загружает и собирает карту из матриц(уже НЕТ)(сами матрицы будет делать другая подпрограмма)
 class Alpina:
     def __init__(self, graphic_manger, map_rows, map_columns):
         self.agm = graphic_manger
         self.char_size = self.agm.get_size()
         self.map_rows = map_rows
         self.map_cols = map_columns
-        self.map_x = self.char_size
-        self.map_y = self.char_size
+        self.map_x = 0
+        self.map_y = 0
         self.sprite_lists = defaultdict(SpriteList)
         self.grids = {}
 
@@ -50,6 +50,7 @@ class Alpina:
     def collide_init(self):
         self.add_layer("collide")
 
+    # добавляет коллайд лееру
     def collide_layer(self, name):
         for x, y in self.grids[name]:
             if (x, y) not in self.grids["collide"]:
@@ -66,6 +67,8 @@ class Alpina:
             self.grids[layer][(x, y)] = tile
 
     def remove_tile(self, xy, layer):
+        if xy not in self.grids[layer]:
+            return False
         tile: Sprite = self.grids[layer][xy]
         tile.remove_from_sprite_lists()
         del self.grids[layer][xy]

@@ -1,3 +1,5 @@
+from pyglet.event import EVENT_HANDLE_STATE
+
 import agm
 import arcade
 import alpina
@@ -84,6 +86,16 @@ class GridGame(arcade.Window):
 
     def on_key_release(self, key, modifiers):
         self.keys.discard(key)
+
+    def on_mouse_press(self, x: int, y: int, button: int, modifiers: int) -> EVENT_HANDLE_STATE:
+        pass
+        # перевод коорд
+        # x, y = self.camera.unproject((x, y)).x, self.camera.unproject((x, y)).y
+        # px = round((x - self.alp.map_x) / self.alp.char_size)
+        # py = round((y - self.alp.map_y) / self.alp.char_size)
+
+        # print(px, py)
+        # self.alp.remove_tile((px, py), "walls")
 
 
 def setup_game(width=960, height=640, title="xwlj"):
