@@ -22,6 +22,9 @@ class Inventory:
         cfg = self.id_to_cfg(id)
         return count // cfg.max_stack
 
+    def get_cfg_fromslot(self, slot):
+        return self.id_to_cfg(self.slots[slot][0]) if self.slots[slot] else None
+
     def add_items(self, id, count, slot):
         much = min(self.id_to_cfg(id).max_stack, count)
         self.slots[slot] = (id, min(self.id_to_cfg(id).max_stack, much))
@@ -41,4 +44,5 @@ class Inventory:
     def clear(self):
         self.slots = [None] * self.max_slots
 
-
+    def get_slots(self):
+        return self.slots

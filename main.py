@@ -52,8 +52,10 @@ class GridGame(arcade.Window):
         self.test_map()
         # инициализация игрока
         self.players = arcade.SpriteList()
+        self.hold = arcade.SpriteList()
         self.player = Player(arcade.Texture(self.agm.draw_char("@", (200, 0, 100), (0, 0, 0, 0))), 200, 200)
         self.players.append(self.player)
+        self.hold.append(self.player.selected_item)
 
         # физ дивжок
         self.phys = arcade.PhysicsEngineSimple(self.player, self.collide)
@@ -67,6 +69,7 @@ class GridGame(arcade.Window):
         self.walls.draw()
 
         self.players.draw()
+        self.hold.draw()
 
     def on_resize(self, width: float, height: float):
         super().on_resize(width, height)
@@ -90,12 +93,14 @@ class GridGame(arcade.Window):
     def on_mouse_press(self, x: int, y: int, button: int, modifiers: int) -> EVENT_HANDLE_STATE:
         # перевод коорд
         x, y = self.camera.unproject((x, y)).x, self.camera.unproject((x, y)).y
-        px = round((x - self.alp.map_x) / self.alp.char_size)
-        py = round((y - self.alp.map_y) / self.alp.char_size)
+        # px = round((x - self.alp.map_x) / self.alp.char_size)
+        # py = round((y - self.alp.map_y) / self.alp.char_size)
+        #
+        # print(px, py)
+        # self.alp.remove_tile((px, py), "walls")
+        # self.alp.collide_rebuild("walls")
 
-        print(px, py)
-        self.alp.remove_tile((px, py), "walls")
-        self.alp.collide_rebuild("walls")
+
 
 
 def setup_game(width=960, height=640, title="xwlj"):

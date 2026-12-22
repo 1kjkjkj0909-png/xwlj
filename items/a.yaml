@@ -4,13 +4,23 @@ items:
     texture: "$"
     color: [ 100, 200, 100 ]
     max_stack: 64
-    tags: [ "weapon" ]
+    tags: [ "block" ]
+    tags_configuration:
+      - block:
+          hp: 100
+          is_solid: yes
 
   - id: "zombie_item"
     name: "рука зомби"
     texture: "T"
     color: [ 100, 255, 100 ]
     max_stack: 64
-    tags: [ "melee", "weapon" ]
+    tags: [ "weapon" ]
+    tags_configuration:
+      - weapon:
+          damage: 100
+          cd: 0.5
+          meele: yes
+
 
 
