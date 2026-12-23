@@ -54,15 +54,18 @@ class Player(arcade.Sprite):
         self.process_item(self.eye_angle)
 
     def hold_item(self, slot):
-        cfg = self.inventory.get_cfg_fromslot(slot)
-        if slot == -1:
-            cfg = None
+        self.selected_slot = slot
+        cfg = None if slot == -1 else self.inventory.get_cfg_fromslot(slot)
+
+        if self.selected_item:
+            self.selected_item.remove_from_sprite_lists()
+
         if not cfg:
             self.selected_item_cfg = None
+            self.selected_item = None
         else:
             self.selected_item_cfg = cfg
             self.selected_item = HandItem(cfg)
-        self.selected_slot = slot
 
     def process_item(self, angle):
         if self.selected_item:
