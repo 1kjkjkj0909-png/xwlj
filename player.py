@@ -74,5 +74,5 @@ class Player(arcade.Sprite):
             self.selected_item.center_y = (self.center_y + self.change_y) + self.hold_radius * math.sin(
                 angle)
 
-    def set_eye_ange(self, angle):
+    def set_eye_angle(self, angle):
         self.eye_angle = angle

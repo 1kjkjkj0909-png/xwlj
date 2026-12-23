@@ -108,7 +108,7 @@ class GridGame(arcade.Window):
         dx = x - xp
         dy = y - yp
         angle = math.atan2(dy, dx)
-        self.player.set_eye_ange(angle)
+        self.player.set_eye_angle(angle)
 
 
 def setup_game(width=960, height=640, title="xwlj"):
