@@ -6,6 +6,7 @@ import agm
 import arcade
 import alpina
 from player import Player
+import item_registry
 
 SPEED = 4
 SCREEN_WIDTH = 960
@@ -47,6 +48,9 @@ class GridGame(arcade.Window):
         self.keys = set()
         self.alp = alpina.Alpina(self.agm, self.cols, self.rows)
 
+        # регистры
+        self.item_reg = item_registry.Item_registry("./items", "./textures")
+
         # камера
         self.camera = arcade.Camera2D()
         self.camera.zoom = 1.5
@@ -55,7 +59,8 @@ class GridGame(arcade.Window):
         # инициализация игрока
         self.players = arcade.SpriteList()
         self.hold = arcade.SpriteList()
-        self.player = Player(arcade.Texture(self.agm.draw_char("@", (200, 0, 100), (0, 0, 0, 0))), 200, 200)
+        self.player = Player(arcade.Texture(self.agm.draw_char("@", (200, 0, 100), (0, 0, 0, 0))), self.item_reg, 200,
+                             200)
         self.players.append(self.player)
         self.hold.append(self.player.selected_item)
 

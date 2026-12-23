@@ -2,25 +2,20 @@ items:
   - id: "grow"
     name: "росток"
     texture: "$"
-    color: [ 100, 200, 100 ]
     max_stack: 64
     tags: [ "block" ]
     tags_configuration:
       - block:
           hp: 100
           is_solid: yes
-
-  - id: "zombie_item"
-    name: "рука зомби"
-    texture: "T"
-    color: [ 100, 255, 100 ]
-    max_stack: 64
+  - id: "shotgun"
+    name: "дробовик"
+    texture: "$"
+    max_stack: 1
     tags: [ "weapon" ]
     tags_configuration:
       - weapon:
           damage: 100
-          cd: 0.5
-          meele: yes
-
+          cd: 1.2
 
 

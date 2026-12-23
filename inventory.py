@@ -4,11 +4,11 @@ import item_registry
 
 @dataclass
 class Inventory:
+    registry: item_registry.Item_registry
     max_slots: int = 4
     slots: list = field(default_factory=list)
 
     def __post_init__(self):
-        self.registry = item_registry.Item_registry("./items")
         self.registry.load_itemslib()
         self.slots = [None] * self.max_slots
 
