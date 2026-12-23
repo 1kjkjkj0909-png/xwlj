@@ -1,7 +1,18 @@
 from collections import defaultdict
 from functools import lru_cache
 
+import arcade
 from arcade import SpriteList, Sprite, Texture
+
+
+class Tile(arcade.Sprite):
+    def __init__(self, texture, x, y):
+        super().__init__(texture, center_x=x, center_y=y)
+        self.hp = 100
+
+    def update(self, delta_time: float = 1 / 60, *args, **kwargs) -> None:
+        if self.hp <= 0:
+            self.remove_from_sprite_lists()
 
 
 # Аналог TileMap, всё что делает это загружает и собирает карту из матриц(уже НЕТ)(сами матрицы будет делать другая подпрограмма)
@@ -21,7 +32,7 @@ class Alpina:
         return Texture(self.agm.draw_char(char, color, bg_color))
 
     def create_tile(self, texture, x, y):
-        return Sprite(texture, center_x=x, center_y=y)
+        return Tile(texture, x, y)
 
     # palette это dict вида: {"@": ((8, 8, 8), (255, 255, 255))} второе фон первое цвет чара, политра поставляется извне
     def import_layer_from_matrix(self, name, matrix, palette):
@@ -49,6 +60,13 @@ class Alpina:
 
     def collide_init(self):
         self.add_layer("collide")
+
+    def build_init(self):
+        self.add_layer("build")
+
+    def build(self, x, y, tile_settings):
+        self.spawn_tile((x, y), "build", tile_settings)
+        self.collide_rebuild("build")
 
     # пересобирает коллайд что бы соответсвовать с нужным леером
     def collide_rebuild(self, name):

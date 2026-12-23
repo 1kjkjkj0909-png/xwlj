@@ -7,9 +7,14 @@ import inventory
 class HandItem(arcade.Sprite):
     def __init__(self, cfg):
         super().__init__()
+        self.cfg = cfg
         self.scale = 0.5
-        if cfg:
+        if self.cfg:
             self.texture = cfg.texture
+
+    def use(self, pxy, xy):
+        if "block" in self.cfg.tags:
+            pass
 
 
 class Player(arcade.Sprite):
@@ -20,7 +25,7 @@ class Player(arcade.Sprite):
         self.speed = 300
         self.hit_box_algorithm = arcade.hitbox.algo_bounding_box
         self.inventory = inventory.Inventory(9)
-        self.inventory.add_items("grow", 20, 1)
+        self.inventory.add_items("zombie_item", 20, 1)
         self.selected_item: arcade.Sprite = None
         self.selected_item_cfg = None
         self.selected_slot = 1
@@ -73,6 +78,11 @@ class Player(arcade.Sprite):
                 angle)
             self.selected_item.center_y = (self.center_y + self.change_y) + self.hold_radius * math.sin(
                 angle)
+            print(math.degrees(angle))
+            self.selected_item.angle = -math.degrees(angle) - 90
 
     def set_eye_angle(self, angle):
         self.eye_angle = angle
+
+    def use_hold_item(self, x, y):
+        self.selected_item.use((self.center_x, self.center_y), (x, y))

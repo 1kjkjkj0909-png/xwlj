@@ -19,8 +19,21 @@ class AsciiGraphicManager:
         self.generated_calls += 1
         return img
 
+    def draw_string(self, string, palette):
+        img = Image.new("RGBA", (self.w * len(string), self.h), color=(0, 0, 0, 0))
+        x = 0
+        for char, color in zip(string, palette):
+            i = self.draw_char(char, color, (0, 0, 0))
+            img.paste(i, (x, 0))
+            x += self.w
+        img.show()
+
     def get_size(self):
         return self.size
 
     def get_generated(self):
         return self.generated_calls
+
+
+a = AsciiGraphicManager()
+a.draw_string("", ((255, 0, 0), (255, 0, 0), (255, 0, 0), (255, 0, 0), (255, 0, 0), (255, 0, 0), (255, 0, 0)))
