@@ -59,10 +59,10 @@ class GridGame(arcade.Window):
         # инициализация игрока
         self.players = arcade.SpriteList()
         self.hold = arcade.SpriteList()
-        self.player = Player(arcade.Texture(self.agm.draw_char("@", (200, 0, 100), (0, 0, 0, 0))), self.item_reg, 200,
+        self.player = Player(arcade.Texture(self.agm.draw_char("@", (200, 0, 100), (0, 0, 0, 0))), self.item_reg,
+                             self.hold, 200,
                              200)
         self.players.append(self.player)
-        self.hold.append(self.player.selected_item)
 
         # физ дивжок
         self.phys = arcade.PhysicsEngineSimple(self.player, self.collide)

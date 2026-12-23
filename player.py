@@ -19,18 +19,19 @@ class HandItem(arcade.Sprite):
 
 
 class Player(arcade.Sprite):
-    def __init__(self, texture, item_reg, x, y):
+    def __init__(self, texture, item_reg, holds, x, y):
         super().__init__()
         self.texture = texture
         self.position = x, y
         self.item_registry = item_reg
         self.speed = 300
+        self.hold = holds
         self.hit_box_algorithm = arcade.hitbox.algo_bounding_box
         self.inventory = inventory.Inventory(self.item_registry, 9)
         self.inventory.add_items("shotgun", 20, 1)
         self.selected_item: arcade.Sprite = None
         self.selected_item_cfg = None
-        self.selected_slot = 1
+        self.selected_slot = 2
         self.hold_item(self.selected_slot)
         self.hold_radius = 25
         self.eye_angle = 0
@@ -60,6 +61,14 @@ class Player(arcade.Sprite):
         self.change_x, self.change_y = delta_x, delta_y
         self.process_item(self.eye_angle)
 
+        if arcade.key.KEY_1 in keys:
+            if self.selected_slot != 1:
+                self.hold_item(1)
+                print("выбран слот 1")
+        if arcade.key.KEY_2 in keys:
+            if self.selected_slot != 2:
+                self.hold_item(2)
+
     def hold_item(self, slot):
         self.selected_slot = slot
         cfg = None if slot == -1 else self.inventory.get_cfg_fromslot(slot)
@@ -73,6 +82,7 @@ class Player(arcade.Sprite):
         else:
             self.selected_item_cfg = cfg
             self.selected_item = HandItem(cfg)
+            self.hold.append(self.selected_item)
 
     def process_item(self, angle):
         if self.selected_item:
