@@ -25,8 +25,8 @@ class Player(arcade.Sprite):
         self.selected_item_cfg = None
         self.selected_slot = 1
         self.hold_item(self.selected_slot)
-        self.hold_radius = 20
-        self.hold_angle = 0
+        self.hold_radius = 25
+        self.eye_angle = 0
 
     def update(self, delta_time, keys):
         move = {"up": 1, "down": -1,
@@ -42,16 +42,16 @@ class Player(arcade.Sprite):
         if arcade.key.A in keys:
             delta_x += move["left"]
 
-        lenght = math.hypot()
+        lenght = math.hypot(delta_x, delta_y)
 
         if lenght > 0:
             delta_x = delta_x / lenght
             delta_y = delta_y / lenght
         delta_x *= self.speed * delta_time
         delta_y *= self.speed * delta_time
-        self.hold_angle += 1
-        self.process_item(self.hold_angle)
+
         self.change_x, self.change_y = delta_x, delta_y
+        self.process_item(self.eye_angle)
 
     def hold_item(self, slot):
         cfg = self.inventory.get_cfg_fromslot(slot)
@@ -64,10 +64,12 @@ class Player(arcade.Sprite):
             self.selected_item = HandItem(cfg)
         self.selected_slot = slot
 
-    def cfg_to_sprite(self, cfg):
-        return arcade.Sprite(cfg.texture)
-
     def process_item(self, angle):
         if self.selected_item:
-            self.selected_item.center_x = self.center_x + self.hold_radius * math.cos(math.radians(angle))
-            self.selected_item.center_y = self.center_y + self.hold_radius * math.sin(math.radians(angle))
+            self.selected_item.center_x = (self.center_x + self.change_x) + self.hold_radius * math.cos(
+                angle)
+            self.selected_item.center_y = (self.center_y + self.change_y) + self.hold_radius * math.sin(
+                angle)
+
+    def set_eye_ange(self, angle):
+        self.eye_angle = angle

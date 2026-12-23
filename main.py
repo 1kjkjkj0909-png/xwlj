@@ -1,3 +1,5 @@
+import math
+
 from pyglet.event import EVENT_HANDLE_STATE
 
 import agm
@@ -100,7 +102,13 @@ class GridGame(arcade.Window):
         # self.alp.remove_tile((px, py), "walls")
         # self.alp.collide_rebuild("walls")
 
-
+    def on_mouse_motion(self, x: int, y: int, dx: int, dy: int) -> EVENT_HANDLE_STATE:
+        x, y = self.camera.unproject((x, y)).x, self.camera.unproject((x, y)).y
+        xp, yp = self.player.center_x, self.player.center_y
+        dx = x - xp
+        dy = y - yp
+        angle = math.atan2(dy, dx)
+        self.player.set_eye_ange(angle)
 
 
 def setup_game(width=960, height=640, title="xwlj"):
