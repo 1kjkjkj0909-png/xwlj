@@ -27,13 +27,21 @@ class HandController(arcade.Sprite):
         self.scale_x = self.cfg.texture.scale_x
         self.scale_y = self.cfg.texture.scale_y
         self.texture = self.cfg.texture.texture
-        print(id)
 
     def selected_id(self):
         return self.id
 
     def selected_cfg(self):
         return self.cfg
+
+    def update(self, delta_time, angle) -> None:
+        self.angle = -math.degrees(angle)
+        if abs(self.angle) > 90:
+            if self.scale_x != -abs(self.scale_y):
+                self.scale_y = -abs(self.scale_y)
+        else:
+            if self.scale_y != abs(self.scale_y):
+                self.scale_y = abs(self.scale_y)
 
     def use(self, pxy, xy):
         if "block" in self.cfg.tags:
@@ -51,7 +59,7 @@ class Player(arcade.Sprite):
         self.hit_box_algorithm = arcade.hitbox.algo_bounding_box
         self.inventory = inventory.Inventory(self.item_registry, 9)
         self.inventory.add_items("shotgun", 20, 1)
-        print(self.inventory.get_slot(4), "e")
+        self.inventory.add_items("grow", 20, 2)
         self.selected_slot = 2
         self.hand_controller = HandController(self.item_registry)
         self.hold_item(self.selected_slot)
@@ -81,26 +89,35 @@ class Player(arcade.Sprite):
         delta_y *= self.speed * delta_time
 
         self.change_x, self.change_y = delta_x, delta_y
-        self.process_item(self.eye_angle)
+        self.update_hand_position(self.eye_angle)
+        self.hand_controller.update(delta_time, self.eye_angle)
 
         if arcade.key.KEY_1 in keys:
             if self.selected_slot != 1:
                 self.hold_item(1)
-                print("выбран слот 1")
         if arcade.key.KEY_2 in keys:
             if self.selected_slot != 2:
                 self.hold_item(2)
+        if arcade.key.KEY_3 in keys:
+            if self.selected_slot != 3:
+                self.hold_item(3)
+        if arcade.key.KEY_4 in keys:
+            if self.selected_slot != 4:
+                self.hold_item(4)
+        if arcade.key.KEY_5 in keys:
+            if self.selected_slot != 5:
+                self.hold_item(5)
 
     def hold_item(self, slot):
         self.selected_slot = slot
         self.hand_controller.hold(self.inventory.get_slot(slot).get_id())
 
-    def process_item(self, angle):
+    def update_hand_position(self, angle):
         self.hand_controller.center_x = (self.center_x + self.change_x) + self.hold_radius * math.cos(
             angle)
         self.hand_controller.center_y = (self.center_y + self.change_y) + self.hold_radius * math.sin(
             angle)
-        self.hand_controller.angle = -math.degrees(angle)
+
 
     def set_eye_angle(self, angle):
         self.eye_angle = angle
