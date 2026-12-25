@@ -8,21 +8,20 @@ import agm
 
 
 @dataclass
-class Item_config:
-    id: str
-    name: str
-    texture: Ascii_texture = None
-    color: list = field(default_factory=list)
-    max_stack: int = 1
-    tags: list[str] = field(default_factory=list)
-    tags_configuration: list[str] = field(default_factory=list)
-
-
-@dataclass
 class Ascii_texture:
     texture: arcade.Texture
     scale_x: float = 1
     scale_y: float = 1
+
+
+@dataclass
+class Item_config:
+    id: str
+    name: str
+    texture: Ascii_texture = None
+    max_stack: int = 1
+    tags: list[str] = field(default_factory=list)
+    tags_configuration: list[str] = field(default_factory=list)
 
 
 class Item_registry:
@@ -33,7 +32,7 @@ class Item_registry:
         self.agm = agm.AsciiGraphicManager()
 
     def read_texture(self, id):
-        with open(f"{self.textures_lib}/{id}.texture") as t:
+        with open(f"{self.textures_lib}/{id}.texture", encoding="UTF8") as t:
             string = t.readline().strip()
             colors = map(lambda x: tuple(map(int, x.split(","))), t.readline().strip().split('!'))
             bg_colors = map(lambda x: tuple(map(int, x.split(","))), t.readline().strip().split('!'))

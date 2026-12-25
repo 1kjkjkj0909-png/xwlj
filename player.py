@@ -4,14 +4,36 @@ import arcade
 import inventory
 
 
-class HandItem(arcade.Sprite):
-    def __init__(self, cfg):
+class HandController(arcade.Sprite):
+    def __init__(self, item_reg):
         super().__init__()
-        self.cfg = cfg
-        self.scale_x = cfg.texture.scale_x
-        self.scale_y = cfg.texture.scale_y
-        if self.cfg:
-            self.texture = cfg.texture.texture
+        self.item_reg = item_reg
+        self.hold("empty")
+        self.name = "empty"
+
+    def hold(self, id):
+        if id == "empty":
+            empty_texture = arcade.make_soft_square_texture(
+                size=32,
+                color=(0, 0, 0, 0),
+                outer_alpha=0
+            )
+            self.texture = empty_texture
+            self.visible = False
+            return
+        self.visible = True
+        self.id = id
+        self.cfg = self.item_reg.get_item(id)
+        self.scale_x = self.cfg.texture.scale_x
+        self.scale_y = self.cfg.texture.scale_y
+        self.texture = self.cfg.texture.texture
+        print(id)
+
+    def selected_id(self):
+        return self.id
+
+    def selected_cfg(self):
+        return self.cfg
 
     def use(self, pxy, xy):
         if "block" in self.cfg.tags:
@@ -29,9 +51,9 @@ class Player(arcade.Sprite):
         self.hit_box_algorithm = arcade.hitbox.algo_bounding_box
         self.inventory = inventory.Inventory(self.item_registry, 9)
         self.inventory.add_items("shotgun", 20, 1)
-        self.selected_item: arcade.Sprite = None
-        self.selected_item_cfg = None
+        print(self.inventory.get_slot(4), "e")
         self.selected_slot = 2
+        self.hand_controller = HandController(self.item_registry)
         self.hold_item(self.selected_slot)
         self.hold_radius = 25
         self.eye_angle = 0
@@ -71,26 +93,14 @@ class Player(arcade.Sprite):
 
     def hold_item(self, slot):
         self.selected_slot = slot
-        cfg = None if slot == -1 else self.inventory.get_cfg_fromslot(slot)
-
-        if self.selected_item:
-            self.selected_item.remove_from_sprite_lists()
-
-        if not cfg:
-            self.selected_item_cfg = None
-            self.selected_item = None
-        else:
-            self.selected_item_cfg = cfg
-            self.selected_item = HandItem(cfg)
-            self.hold.append(self.selected_item)
+        self.hand_controller.hold(self.inventory.get_slot(slot).get_id())
 
     def process_item(self, angle):
-        if self.selected_item:
-            self.selected_item.center_x = (self.center_x + self.change_x) + self.hold_radius * math.cos(
-                angle)
-            self.selected_item.center_y = (self.center_y + self.change_y) + self.hold_radius * math.sin(
-                angle)
-            self.selected_item.angle = -math.degrees(angle)
+        self.hand_controller.center_x = (self.center_x + self.change_x) + self.hold_radius * math.cos(
+            angle)
+        self.hand_controller.center_y = (self.center_y + self.change_y) + self.hold_radius * math.sin(
+            angle)
+        self.hand_controller.angle = -math.degrees(angle)
 
     def set_eye_angle(self, angle):
         self.eye_angle = angle

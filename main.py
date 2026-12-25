@@ -50,6 +50,7 @@ class GridGame(arcade.Window):
 
         # регистры
         self.item_reg = item_registry.Item_registry("./items", "./textures")
+        self.item_reg.load_itemslib()
 
         # камера
         self.camera = arcade.Camera2D()
@@ -62,6 +63,7 @@ class GridGame(arcade.Window):
         self.player = Player(arcade.Texture(self.agm.draw_char("@", (200, 0, 100), (0, 0, 0, 0))), self.item_reg,
                              self.hold, 200,
                              200)
+        self.hold.append(self.player.hand_controller)
         self.players.append(self.player)
 
         # физ дивжок

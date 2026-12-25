@@ -3,14 +3,35 @@ import item_registry
 
 
 @dataclass
+class InventorySlot:
+    item_id: str = "empty"
+    quantity: int = 0
+
+    def get_id(self):
+        return self.item_id
+
+    def get_quantity(self):
+        return self.quantity
+
+    def set_id(self, id):
+        self.item_id = id
+
+    def set_quantity(self, quantity):
+        self.quantity = quantity
+
+    def __str__(self):
+        return f"{self.item_id}:{self.quantity}"
+
+
+@dataclass
 class Inventory:
     registry: item_registry.Item_registry
     max_slots: int = 4
-    slots: list = field(default_factory=list)
+    slots: list[InventorySlot] = field(default_factory=list)
 
     def __post_init__(self):
-        self.registry.load_itemslib()
-        self.slots = [None] * self.max_slots
+        for slot in range(self.max_slots):
+            self.slots.append(InventorySlot())
 
     def print_inventory(self):
         print(self.slots)
@@ -18,31 +39,49 @@ class Inventory:
     def id_to_cfg(self, id):
         return self.registry.get_item(id)
 
-    def how_many_slots(self, id, count):
-        cfg = self.id_to_cfg(id)
-        return count // cfg.max_stack
-
-    def get_cfg_fromslot(self, slot):
-        return self.id_to_cfg(self.slots[slot][0]) if self.slots[slot] else None
+    def get_slot(self, slot) -> InventorySlot:
+        return self.slots[slot]
 
     def add_items(self, id, count, slot):
-        much = min(self.id_to_cfg(id).max_stack, count)
-        self.slots[slot] = (id, min(self.id_to_cfg(id).max_stack, much))
+
+        inv_slot = self.slots[slot]
+        much = 0
+        if inv_slot.get_id() == "empty":
+            much = min(self.id_to_cfg(id).max_stack, count)
+            self.slots[slot].set_id(id)
+            self.slots[slot].set_quantity(much)
+
+        elif inv_slot.get_id() != id:
+            much = min(self.id_to_cfg(id).max_stack, count + inv_slot.get_quantity())
+            self.slots[slot].set_quantity(much)
+
         s = count - much
+        # сколько не влезло
         if s > 0:
             return s
+        # всё влезло
         return 0
 
     def remove_items(self, id, count, slot):
-        s = self.slots[slot][1] - count
+        s = self.slots[slot].get_quantity() - count
         s = s if s > 0 else 0
+        inv_slot = self.slots[slot]
         if s:
-            self.slots[slot] = (id, s)
+            inv_slot.set_quantity(s)
         else:
-            self.slots[slot] = None
+            inv_slot.set_quantity(0)
+            inv_slot.set_id("empty")
+
+    def find_slot(self, id):
+        for slot in self.slots:
+            if slot.get_id() == id:
+                return slot
+        return None
 
     def clear(self):
-        self.slots = [None] * self.max_slots
+        for slot in self.slots:
+            slot.set_quantity(0)
+            slot.set_id("empty")
 
     def get_slots(self):
         return self.slots
