@@ -54,7 +54,6 @@ class Item_registry:
                         if item.id not in self.items:
                             self.items[item.id] = item
                             print("loaded", item.id, "ok", item.max_stack)
-                    print(self.items)
 
     def get_item(self, id):
         if id not in self.items:

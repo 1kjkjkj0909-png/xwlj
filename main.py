@@ -7,6 +7,7 @@ import arcade
 import alpina
 from player import Player
 import item_registry
+from DroppedItem import DropManager
 
 SPEED = 4
 SCREEN_WIDTH = 960
@@ -51,6 +52,8 @@ class GridGame(arcade.Window):
         # регистры
         self.item_reg = item_registry.Item_registry("./items", "./textures")
         self.item_reg.load_itemslib()
+        self.drop_list = arcade.SpriteList()
+        self.drop_manager = DropManager(self.drop_list)
 
         # камера
         self.camera = arcade.Camera2D()
@@ -61,7 +64,7 @@ class GridGame(arcade.Window):
         self.players = arcade.SpriteList()
         self.hold = arcade.SpriteList()
         self.player = Player(arcade.Texture(self.agm.draw_char("@", (200, 0, 100), (0, 0, 0, 0))), self.item_reg,
-                             self.hold, 200,
+                             self.hold, self.drop_manager, 200,
                              200)
         self.hold.append(self.player.hand_controller)
         self.players.append(self.player)
@@ -79,6 +82,7 @@ class GridGame(arcade.Window):
 
         self.players.draw()
         self.hold.draw()
+        self.drop_list.draw()
 
     def on_resize(self, width: float, height: float):
         super().on_resize(width, height)

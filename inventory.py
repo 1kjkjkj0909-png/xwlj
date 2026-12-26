@@ -19,6 +19,10 @@ class InventorySlot:
     def set_quantity(self, quantity):
         self.quantity = quantity
 
+    def clear_slot(self):
+        self.set_id("empty")
+        self.set_quantity(0)
+
     def __str__(self):
         return f"{self.item_id}:{self.quantity}"
 

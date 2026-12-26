@@ -2,6 +2,7 @@ import math
 
 import arcade
 import inventory
+from DroppedItem import DroppedItem
 
 
 class HandController(arcade.Sprite):
@@ -43,13 +44,16 @@ class HandController(arcade.Sprite):
             if self.scale_y != abs(self.scale_y):
                 self.scale_y = abs(self.scale_y)
 
+    def drop_item(self):
+        self.hold("empty")
+
     def use(self, pxy, xy):
         if "block" in self.cfg.tags:
             pass
 
 
 class Player(arcade.Sprite):
-    def __init__(self, texture, item_reg, holds, x, y):
+    def __init__(self, texture, item_reg, holds, drop_manager, x, y):
         super().__init__()
         self.texture = texture
         self.position = x, y
@@ -62,6 +66,7 @@ class Player(arcade.Sprite):
         self.inventory.add_items("grow", 20, 2)
         self.selected_slot = 2
         self.hand_controller = HandController(self.item_registry)
+        self.drop_manager = drop_manager
         self.hold_item(self.selected_slot)
         self.hold_radius = 25
         self.eye_angle = 0
@@ -107,6 +112,11 @@ class Player(arcade.Sprite):
         if arcade.key.KEY_5 in keys:
             if self.selected_slot != 5:
                 self.hold_item(5)
+        if arcade.key.Q in keys:
+            self.drop_item()
+
+    def get_selected_slot(self):
+        return self.inventory.get_slot(self.selected_slot)
 
     def hold_item(self, slot):
         self.selected_slot = slot
@@ -118,6 +128,15 @@ class Player(arcade.Sprite):
         self.hand_controller.center_y = (self.center_y + self.change_y) + self.hold_radius * math.sin(
             angle)
 
+    def drop_item(self):
+        dropped_id = self.get_selected_slot().get_id()
+        if dropped_id != "empty":
+            print(dropped_id, "dr_id")
+            q = self.get_selected_slot().get_quantity()
+            di = DroppedItem(dropped_id, self.item_registry, q, self.center_x, self.center_y)
+            self.drop_manager.new_drop(di)
+            self.hand_controller.drop_item()
+            self.get_selected_slot().clear_slot()
 
     def set_eye_angle(self, angle):
         self.eye_angle = angle
