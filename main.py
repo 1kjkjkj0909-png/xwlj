@@ -7,7 +7,7 @@ import arcade
 import alpina
 from player import Player
 import item_registry
-from DroppedItem import DropManager
+from drop_manager import DropManager
 
 SPEED = 4
 SCREEN_WIDTH = 960

@@ -2,7 +2,7 @@ import math
 
 import arcade
 import inventory
-from DroppedItem import DroppedItem
+from drop_manager import DroppedItem
 
 
 class HandController(arcade.Sprite):
@@ -142,4 +142,4 @@ class Player(arcade.Sprite):
         self.eye_angle = angle
 
     def use_hold_item(self, x, y):
-        self.selected_item.use((self.center_x, self.center_y), (x, y))
+        self.hand_controller.use((self.center_x, self.center_y), (x, y))
