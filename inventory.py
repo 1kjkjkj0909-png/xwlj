@@ -23,6 +23,9 @@ class InventorySlot:
         self.set_id("empty")
         self.set_quantity(0)
 
+    def is_empty(self):
+        return self.get_id() == "empty"
+
     def __str__(self):
         return f"{self.item_id}:{self.quantity}"
 
@@ -46,6 +49,7 @@ class Inventory:
     def get_slot(self, slot) -> InventorySlot:
         return self.slots[slot]
 
+    # выдает предметы по номеру слота
     def add_items(self, id, count, slot):
 
         inv_slot = self.slots[slot]
@@ -66,7 +70,15 @@ class Inventory:
         # всё влезло
         return 0
 
-    def remove_items(self, id, count, slot):
+    # улучшенный add_items который добавляет предметы в первый свободный слот а если таковых нет то возвращает False
+    def add_itemsx(self, id, count):
+        for i, slot in enumerate(self.slots):
+            if slot.is_empty():
+                self.add_items(id, count, i)
+                return True
+        return False
+
+    def remove_items(self, count, slot):
         s = self.slots[slot].get_quantity() - count
         s = s if s > 0 else 0
         inv_slot = self.slots[slot]

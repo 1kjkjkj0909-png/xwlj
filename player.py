@@ -62,8 +62,8 @@ class Player(arcade.Sprite):
         self.hold = holds
         self.hit_box_algorithm = arcade.hitbox.algo_bounding_box
         self.inventory = inventory.Inventory(self.item_registry, 9)
-        self.inventory.add_items("shotgun", 20, 1)
-        self.inventory.add_items("grow", 20, 2)
+        self.inventory.add_items("shotgun", 20, 0)
+        self.inventory.add_items("grow", 20, 1)
         self.selected_slot = 2
         self.hand_controller = HandController(self.item_registry)
         self.drop_manager = drop_manager
@@ -98,22 +98,24 @@ class Player(arcade.Sprite):
         self.hand_controller.update(delta_time, self.eye_angle)
 
         if arcade.key.KEY_1 in keys:
+            if self.selected_slot != 0:
+                self.hold_item(0)
+        if arcade.key.KEY_2 in keys:
             if self.selected_slot != 1:
                 self.hold_item(1)
-        if arcade.key.KEY_2 in keys:
+        if arcade.key.KEY_3 in keys:
             if self.selected_slot != 2:
                 self.hold_item(2)
-        if arcade.key.KEY_3 in keys:
+        if arcade.key.KEY_4 in keys:
             if self.selected_slot != 3:
                 self.hold_item(3)
-        if arcade.key.KEY_4 in keys:
+        if arcade.key.KEY_5 in keys:
             if self.selected_slot != 4:
                 self.hold_item(4)
-        if arcade.key.KEY_5 in keys:
-            if self.selected_slot != 5:
-                self.hold_item(5)
         if arcade.key.Q in keys:
             self.drop_item()
+        if arcade.key.E in keys:
+            self.pickup()
 
     def get_selected_slot(self):
         return self.inventory.get_slot(self.selected_slot)
@@ -137,6 +139,17 @@ class Player(arcade.Sprite):
             self.drop_manager.new_drop(di)
             self.hand_controller.drop_item()
             self.get_selected_slot().clear_slot()
+
+    def pickup(self):
+        for di in self.collides_with_list(self.drop_manager.get_list()):
+            if self.get_selected_slot().get_id() == "empty":
+                self.inventory.add_items(di.id, di.quantity, self.selected_slot)
+                self.drop_manager.del_drop(di)
+                self.hold_item(self.selected_slot)
+            else:
+                if self.inventory.add_itemsx(di.id, di.quantity):
+                    self.drop_manager.del_drop(di)
+        self.inventory.print_inventory()
 
     def set_eye_angle(self, angle):
         self.eye_angle = angle
