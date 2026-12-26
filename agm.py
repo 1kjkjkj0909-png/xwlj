@@ -27,7 +27,6 @@ class AsciiGraphicManager:
             i = self.draw_char(char, color, bg_color)
             img.paste(i, (x, 0))
             x += self.w
-        print(len(string))
         return img
 
     def get_size(self):

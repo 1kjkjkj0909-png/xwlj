@@ -53,11 +53,11 @@ class Item_registry:
                     for item in items_list:
                         if item.id not in self.items:
                             self.items[item.id] = item
-                            print("loaded", item.id, "ok", item.max_stack)
+                            print("loaded", item.id, "OK")
 
     def get_item(self, id):
         if id not in self.items:
-            return print(id)
+            return None
         return self.items[id]
 
     def find_by_tag(self, tag):

@@ -133,7 +133,6 @@ class Player(arcade.Sprite):
     def drop_item(self):
         dropped_id = self.get_selected_slot().get_id()
         if dropped_id != "empty":
-            print(dropped_id, "dr_id")
             q = self.get_selected_slot().get_quantity()
             di = DroppedItem(dropped_id, self.item_registry, q, self.center_x, self.center_y)
             self.drop_manager.new_drop(di)
@@ -149,7 +148,6 @@ class Player(arcade.Sprite):
             else:
                 if self.inventory.add_itemsx(di.id, di.quantity):
                     self.drop_manager.del_drop(di)
-        self.inventory.print_inventory()
 
     def set_eye_angle(self, angle):
         self.eye_angle = angle
