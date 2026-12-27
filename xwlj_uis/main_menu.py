@@ -9,7 +9,7 @@ class XWLJMainMenu(arcade.View):
     def __init__(self):
         super().__init__()
         arcade.load_font("../fonts/PxPlus_IBM_BIOS.ttf")
-        self.selected = 1
+        self.selected = 0
         self.selecter = None
 
     def on_show_view(self):
