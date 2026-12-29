@@ -5,6 +5,7 @@ from pyglet.event import EVENT_HANDLE_STATE
 import agm
 import arcade
 import alpina
+from hud import HUD
 from player import Player
 import item_registry
 from drop_manager import DropManager
@@ -60,6 +61,7 @@ class GridGame(arcade.Window):
         self.camera.zoom = 1.5
 
         self.test_map()
+
         # инициализация игрока
         self.players = arcade.SpriteList()
         self.hold = arcade.SpriteList()
@@ -69,6 +71,8 @@ class GridGame(arcade.Window):
         self.hold.append(self.player.hand_controller)
         self.players.append(self.player)
 
+        # hud
+        self.hud = HUD(self.width, self.height, self.player)
         # физ дивжок
         self.phys = arcade.PhysicsEngineSimple(self.player, self.collide)
 
@@ -84,9 +88,13 @@ class GridGame(arcade.Window):
         self.hold.draw()
         self.drop_list.draw()
 
+        # huds
+        self.hud.draw()
+
     def on_resize(self, width: float, height: float):
         super().on_resize(width, height)
         self.camera.match_window()
+        self.hud.on_resize(width, height)
 
     def on_update(self, delta_time: float):
         self.player.update(delta_time, self.keys)

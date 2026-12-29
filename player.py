@@ -55,20 +55,38 @@ class HandController(arcade.Sprite):
 class Player(arcade.Sprite):
     def __init__(self, texture, item_reg, holds, drop_manager, x, y):
         super().__init__()
+        # базовый init спрайта
         self.texture = texture
         self.position = x, y
         self.item_registry = item_reg
-        self.speed = 300
         self.hold = holds
+        self.drop_manager = drop_manager
+
+        # инит хенд контроллера
+        self.hand_controller = HandController(self.item_registry)
+
+        # характеристики
+        self.speed = 300
+        self.hold_radius = 25
+        self.max_health_point = 100
+        self.health_point = 100
+        self.hotbar_slots = 5
+
+        # замена hitbox алг
         self.hit_box_algorithm = arcade.hitbox.algo_bounding_box
+
+        # инит инвентаря
         self.inventory = inventory.Inventory(self.item_registry, 9)
+
+        # для теста
         self.inventory.add_items("shotgun", 20, 0)
         self.inventory.add_items("grow", 20, 1)
+
+        # взять в руку
         self.selected_slot = 2
-        self.hand_controller = HandController(self.item_registry)
-        self.drop_manager = drop_manager
         self.hold_item(self.selected_slot)
-        self.hold_radius = 25
+
+        # устанавливаемые из вне переменные
         self.eye_angle = 0
 
     def update(self, delta_time, keys):
@@ -154,3 +172,15 @@ class Player(arcade.Sprite):
 
     def use_hold_item(self, x, y):
         self.hand_controller.use((self.center_x, self.center_y), (x, y))
+
+    def get_health(self):
+        return self.health_point
+
+    def get_max_health(self):
+        return self.max_health_point
+
+    def count_hotbar_slots(self):
+        return self.hotbar_slots
+
+    def get_hotbar_slots(self):
+        return self.inventory.get_slots()[:self.count_hotbar_slots()]

@@ -89,9 +89,11 @@ class Inventory:
             inv_slot.set_id("empty")
 
     def find_slot(self, id):
+        i = 0
         for slot in self.slots:
             if slot.get_id() == id:
-                return slot
+                return i
+            i += 1
         return None
 
     def clear(self):
