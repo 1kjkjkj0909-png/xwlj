@@ -72,7 +72,7 @@ class GridGame(arcade.Window):
         self.players.append(self.player)
 
         # hud
-        self.hud = HUD(self.width, self.height, self.player)
+        self.hud = HUD(self.width, self.height, self.player, self.item_reg)
         # физ дивжок
         self.phys = arcade.PhysicsEngineSimple(self.player, self.collide)
 

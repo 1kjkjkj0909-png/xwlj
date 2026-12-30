@@ -136,7 +136,7 @@ class Player(arcade.Sprite):
             self.pickup()
 
     def get_selected_slot(self):
-        return self.inventory.get_slot(self.selected_slot)
+        return self.selected_slot
 
     def hold_item(self, slot):
         self.selected_slot = slot
@@ -184,3 +184,13 @@ class Player(arcade.Sprite):
 
     def get_hotbar_slots(self):
         return self.inventory.get_slots()[:self.count_hotbar_slots()]
+
+    def dead(self):
+        pass
+
+    def damage(self, q):
+        pre = self.health_point - q
+        if pre < 0:
+            self.dead()
+        self.health_point = pre
+        self.hotbar.update_hp()

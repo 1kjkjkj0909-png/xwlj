@@ -1,7 +1,6 @@
 items:
   - id: "grow"
     name: "росток"
-    texture: "$"
     max_stack: 64
     tags: [ "block" ]
     tags_configuration:
@@ -10,7 +9,6 @@ items:
           is_solid: yes
   - id: "shotgun"
     name: "дробовик"
-    texture: "$"
     max_stack: 1
     tags: [ "weapon" ]
     tags_configuration:
